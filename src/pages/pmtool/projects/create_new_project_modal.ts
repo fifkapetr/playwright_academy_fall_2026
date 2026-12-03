@@ -81,13 +81,26 @@ export class CreateNewProjectModal {
     return this;
   }
 
+  async selectStatusByLabel(statusLabel: string) {
+    await this.statusSelect.selectOption({ label: statusLabel });
+    return this;
+  }
+
   async selectPriority(priorityValue: string) {
     await this.prioritySelect.selectOption(priorityValue);
     return this;
   }
 
+  async selectPriorityByLabel(priorityLabel: string) {
+    await this.prioritySelect.selectOption({ label: priorityLabel });
+    return this;
+  }
+
   async fillStartDate(startDate: string) {
-    await this.startDateInput.fill(startDate);
+    // ? Pro vyplnění tohoto pole potřebujeme použít speciální sekvenci kroků, jinak by se nám datum správně nepropsalo (zobrazuje se okno kalendáře, které vždy má prioritu, pomocí Escape ho zavřeme)
+    await this.startDateInput.click();
+    await this.startDateInput.press("Escape");
+    await this.startDateInput.pressSequentially(startDate);
     return this;
   }
 
