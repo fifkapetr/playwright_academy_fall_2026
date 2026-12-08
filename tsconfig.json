@@ -12,6 +12,6 @@
     "types": ["@playwright/test", "node"],
     "resolveJsonModule": true
   },
-  "include": ["src", "tests", "*.ts", "pages"],
+  "include": ["src", "tests", "*.ts", "pages", "assets"],
   "exclude": ["node_modules", "dist"]
 }
