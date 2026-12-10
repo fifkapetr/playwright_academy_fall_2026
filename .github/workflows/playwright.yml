@@ -6,6 +6,9 @@ jobs:
   test:
     timeout-minutes: 60
     runs-on: ubuntu-latest
+    env:
+      PMTOOL_USERNAME: ${{ secrets.PMTOOL_USERNAME }}
+      PMTOOL_PASSWORD: ${{ secrets.PMTOOL_PASSWORD }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
