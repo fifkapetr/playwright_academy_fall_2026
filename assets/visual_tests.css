@@ -1,0 +1,6 @@
+/* assets/visual_tests.css */
+
+[data-testid="dynamic-size-box"] {
+  visibility: hidden;
+  display: none;
+}
