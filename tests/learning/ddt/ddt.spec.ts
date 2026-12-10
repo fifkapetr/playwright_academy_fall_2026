@@ -5,7 +5,7 @@ import newProjectData from "../../../assets/ddt/new_project_data.json" with { ty
 import dayjs from "dayjs";
 import { LoginPage } from "../../../src/pages/pmtool/login_page.ts";
 
-test.describe("Data Driven Tests", () => {
+test.describe("Data Driven Tests", { tag: "@github_actions" }, () => {
   newProjectData.forEach((projectData, index) => {
     test(`${index + 1}. DDT: Create project ${projectData.description}`, async ({
       page,

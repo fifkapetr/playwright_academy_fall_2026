@@ -2,7 +2,7 @@
 import { test } from "@playwright/test";
 import path from "path";
 
-test.describe("Forms Actions", () => {
+test.describe("Forms Actions", { tag: "@github_actions" }, () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("https://tredgate.com/webtrain/registration.html");
   });
